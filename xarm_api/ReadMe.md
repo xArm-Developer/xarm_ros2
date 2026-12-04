@@ -1,5 +1,5 @@
 # xarm_api/xarm_msgs:
-&ensp;&ensp;These two packages provide user with the ros2 service wrapper of the functions in Ufactory SDK. There are various types of motion command (service names) supported，please set correct robot mode first, refer to [this documentation](https://docs.ufactory.cc/support_articles/faq/robot-state-and-mode-explanation) for the Mode/State definitions in our system.
+&ensp;&ensp;These two packages provide user with the ros2 service wrapper of the functions in Ufactory SDK. There are various types of motion command (service names) supported，please set correct robot mode first, refer to [this documentation](https://docs.supportarticle.ufactory.cc/support_articles/developer/robot-state-and-mode-explanation.html) for the Mode/State definitions in our system.
 
 &ensp;&ensp;**Attention**: You need to **enable the corresponding services** in advance if they have not been activated by default in `config/xarm_params.yaml`. Or you can set the `debug` parameter as `true` to enable all services at once.  
 
