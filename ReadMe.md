@@ -41,7 +41,8 @@ For simplified Chinese version: [简体中文版](./ReadMe_cn.md)
 - (2024-04-12) Added __uf_ros_lib__ to encapsulate certain functions for calling (including __MoveItConfigsBuilder__), see [Documentation](./uf_ros_lib/Readme.md)
 - (2024-10-11) Added [mbot_demo](demo/mbot_demo/readme.md) to demonstrate how to build a xarm robot on the chassis 
 - (2024-11-05) Support Jazzy version
-- (2024-12-02) Add detailed ReadMe instructions for xarm_api wrapped services.  
+- (2024-12-02) Add detailed ReadMe instructions for xarm_api wrapped services.
+
 
 ## 3. Preparation
 
@@ -120,7 +121,7 @@ __Reminder 2： Remember to source the environment setup script before running a
 cd ~/dev_ws/
 source install/setup.bash
 ```
-__Reminder 3： All following instructions will base on xArm6，please use proper parameters or filenames for xArm5 or xArm7__  
+__Reminder 3： All following instructions will base on xArm6，please use proper parameters or filenames for xArm5 or xArm7__   
 __Reminder 4: The <hw_ns> described below is replaced with the actual one, the xarm series defaults is xarm, and the rest defaults is ufactory__  
 
 
@@ -244,6 +245,7 @@ __Reminder 4: The <hw_ns> described below is replaced with the actual one, the x
         ```
 
     Note: please study the meanings of [Mode](https://github.com/xArm-Developer/xarm_ros#6-mode-change), State and available motion instructions before testing on the real robot. Please note **the services provided by xArm series and Lite 6 have different namespaces**.  
+
     For **detailed service instructions**, refer to the [ReadMe](./xarm_api/ReadMe.md) inside `xarm_api` folder.  
 
 - ### 5.5 xarm_controller
@@ -497,6 +499,11 @@ __Reminder 4: The <hw_ns> described below is replaced with the actual one, the x
     - __dof_2__
 - __velocity_control__, default: false. 
     Whether to control with velocity interface. (Otherwise, use position interface)
+- __robot_sn__, default: "".  
+    Serial number (SN) of the robot arm. If you want the link mass/inertial parameters, joint effort limits, and visual/collision meshes (e.g., 1300/1305 series, automatically overriding `model1300`) in simulation to match the real hardware as closely as possible, it is recommended to specify this argument (e.g., `robot_sn:=XI130504L56A13`).  
+    For dual arm launch files(with ```dual_``` prefix), it can be specified through:
+    - __robot_sn_1__
+    - __robot_sn_2__
 - __add_realsense_d435i__, default: false.  
     Whether to load the realsense D435i camera model at the end.
     For dual arm launch files(with ```dual_``` prefix), it can be specified through:
@@ -512,6 +519,11 @@ __Reminder 4: The <hw_ns> described below is replaced with the actual one, the x
     For dual arm launch files(with ```dual_``` prefix), it can be specified through:
     - __add_bio_gripper_1__
     - __add_bio_gripper_2__
+- __gripper_version__, default: G1.  
+    Gripper version, valid options are `G1` / `G2`, effective for xArm Gripper (`add_gripper:=true`, Lite Gripper is not supported) or BIO Gripper (`add_bio_gripper:=true`) (e.g., set `gripper_version:=G2` when using xArm Gripper G2 or BIO Gripper G2).  
+    For dual arm launch files(with ```dual_``` prefix), it can be specified through:
+    - __gripper_version_1__
+    - __gripper_version_2__
 - __add_vacuum_gripper__, default: false. 
     Whether to include UFACTRORY vacuum gripper in the model，```add_gripper``` must be false in order to set vacuum gripper to be true.
     For dual arm launch files(with ```dual_``` prefix), it can be specified through:

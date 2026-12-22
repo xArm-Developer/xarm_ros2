@@ -131,14 +131,6 @@
       </xacro:if>
 
       <xacro:property name="model_num" value="${int(robot_sn[2:6])}" />
-      <xacro:if value="${model_num == 1250}">
-        <xacro:property name="model_type" value="8" />
-        <xacro:property name="mass_type" value="1" />
-      </xacro:if>
-      <xacro:if value="${model_num == 1380}">
-        <xacro:property name="model_type" value="11" />
-        <xacro:property name="mass_type" value="1" />
-      </xacro:if>
 
       <xacro:property name="is_num" value="${robot_sn[8] == '0' or robot_sn[8] == '1' or robot_sn[8] == '2' or robot_sn[8] == '3' or robot_sn[8] == '4' or robot_sn[8] == '5' or robot_sn[8] == '6' or robot_sn[8] == '7' or robot_sn[8] == '8' or robot_sn[8] == '9'}" />
       <xacro:if value="${is_num}">
@@ -229,20 +221,12 @@
               <xacro:property name="inertial_params_filename" value="xarm6_type6_HT_BR2"/>
             </xacro:if>
           </xacro:if>
-          <xacro:if value="${model_type == 8}">
-            <xacro:property name="inertial_params_filename" value="xarm6_type8_HT2_BR2"/>
-          </xacro:if>
-          <xacro:if value="${model_type == 11}">
-            <xacro:property name="inertial_params_filename" value="xarm6_type11_HT_LD"/>
-          </xacro:if>
+
         </xacro:unless>
       </xacro:if>
 
       <!-- update xarm7 inertia params filename -->
       <xacro:unless value="${dof == 5 or dof == 6}">
-        <xacro:if value="${model_type == 3}">
-          <xacro:property name="inertial_params_filename" value="xarm7_type3_YT_SP"/>
-        </xacro:if>
         <xacro:if value="${model_type == 7}">
           <xacro:if value="${mass_type == 1}">
             <xacro:property name="inertial_params_filename" value="xarm7_type7_HT_BR"/>
