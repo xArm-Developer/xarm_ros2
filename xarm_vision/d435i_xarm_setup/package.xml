@@ -9,9 +9,6 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
-  <depend>image_view</depend>
-  <depend>tf_transformations</depend>
-  <depend>find_object_2d</depend>
   <depend>rclcpp</depend>
   <depend>std_msgs</depend>
   <depend>tf2_ros</depend>
@@ -19,6 +16,15 @@
   <depend>object_recognition_msgs</depend>
   <depend>xarm_msgs</depend>
   <depend>xarm_api</depend>
+
+  <exec_depend>image_view</exec_depend>
+  <exec_depend>find_object_2d</exec_depend>
+  <exec_depend>xarm_description</exec_depend>
+  <exec_depend>xarm_moveit_config</exec_depend>
+  <exec_depend>realsense2_camera</exec_depend>
+  <exec_depend>aruco_ros</exec_depend>
+  <exec_depend>easy_handeye2</exec_depend>
+  <exec_depend>object_recognition_core</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

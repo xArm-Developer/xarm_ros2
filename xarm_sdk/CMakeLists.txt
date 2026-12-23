@@ -69,9 +69,30 @@ file(GLOB_RECURSE CXX_SDK_SRC_FILES ${CXX_SDK_SRC}/*.cc)
 # list(APPEND CXX_SDK_SRC_FILE_LIST ${CXX_SDK_SRC_FILES})
 set(CXX_SDK_SRC_FILE_LIST "")
 foreach(f ${CXX_SDK_SRC_FILES})
-  if (NOT f MATCHES "bak")
-    list(APPEND CXX_SDK_SRC_FILE_LIST ${f}) 
+  get_filename_component(_sdk_src_name ${f} NAME)
+  if (f MATCHES "bak")
+    continue()
   endif()
+  if (WIN32)
+    if (_sdk_src_name STREQUAL "unix.cc"
+      OR _sdk_src_name STREQUAL "list_ports_linux.cc"
+      OR _sdk_src_name STREQUAL "list_ports_osx.cc")
+      continue()
+    endif()
+  elseif (APPLE)
+    if (_sdk_src_name STREQUAL "win.cc"
+      OR _sdk_src_name STREQUAL "list_ports_linux.cc"
+      OR _sdk_src_name STREQUAL "list_ports_win.cc")
+      continue()
+    endif()
+  else()
+    if (_sdk_src_name STREQUAL "win.cc"
+      OR _sdk_src_name STREQUAL "list_ports_osx.cc"
+      OR _sdk_src_name STREQUAL "list_ports_win.cc")
+      continue()
+    endif()
+  endif()
+  list(APPEND CXX_SDK_SRC_FILE_LIST ${f})
 endforeach()
 
 add_library(xarm_cxx_sdk SHARED
@@ -113,11 +134,11 @@ add_library(xarm_cxx_sdk SHARED
   # ${CXX_SDK_SRC_SERIAL}/impl/list_ports/list_ports_win.cc
 )
 
+find_package(Threads REQUIRED)
+target_link_libraries(xarm_cxx_sdk Threads::Threads)
+
 if(MSVC)
-  target_link_libraries(xarm_cxx_sdk 
-    Ws2_32.lib
-    ${catkin_LIBRARIES}
-  )
+  target_link_libraries(xarm_cxx_sdk Ws2_32.lib)
 endif()
 
 ament_export_libraries(xarm_cxx_sdk)
