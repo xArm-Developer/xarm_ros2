@@ -20,14 +20,19 @@
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
+  <depend>gazebo_dev</depend>
   <depend>gazebo_ros</depend>
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
   <depend>image_transport</depend>
   <depend>camera_info_manager</depend>
 
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
   <export>
-    <build_type>ament_cmake</build_type> 
-    <!-- <gazebo_ros plugin_path="${prefix}/lib" gazebo_media_path="${prefix}" gazebo_model_path="${prefix}/models" /> -->
+    <build_type>ament_cmake</build_type>
+    <!-- In ROS 2, gazebo_ros resolves ${prefix} to the package share directory. -->
+    <gazebo_ros plugin_path="${prefix}/../../lib" />
   </export>
 </package>

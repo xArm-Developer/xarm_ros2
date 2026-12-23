@@ -18,13 +18,17 @@
   <depend>std_msgs</depend>
   <depend>sensor_msgs</depend>
   <depend>controller_manager_msgs</depend>
-  <depend>xarm_description</depend>
   <depend>xarm_msgs</depend>
   <depend>xarm_api</depend>
+  <depend>xarm_sdk</depend>
 
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>joint_state_publisher</exec_depend>
   <exec_depend>controller_manager</exec_depend>
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>uf_ros_lib</exec_depend>
+  <exec_depend>xarm_description</exec_depend>
   <exec_depend>rviz2</exec_depend>
   <exec_depend>xacro</exec_depend>
   <exec_depend>urdf</exec_depend>
