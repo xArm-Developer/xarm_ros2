@@ -16,12 +16,12 @@
   <depend>geometry_msgs</depend>
   <depend>moveit_msgs</depend>
   <depend>xarm_msgs</depend>
-  <depend>xarm_description</depend>
   <depend>xarm_moveit_config</depend>
 
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>uf_ros_lib</exec_depend>
+  <exec_depend>xarm_description</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>
