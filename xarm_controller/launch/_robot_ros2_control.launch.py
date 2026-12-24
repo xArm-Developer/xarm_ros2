@@ -14,10 +14,11 @@ from launch.actions import OpaqueFunction, IncludeLaunchDescription, DeclareLaun
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
-from uf_ros_lib.uf_robot_utils import get_xacro_content
+from uf_ros_lib.uf_robot_utils import get_xacro_content, normalize_namespace
 
 
 def launch_setup(context, *args, **kwargs):
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
     # robot driver configuration
     robot_ip = LaunchConfiguration('robot_ip')
     report_type = LaunchConfiguration('report_type', default='normal')
@@ -102,6 +103,7 @@ def launch_setup(context, *args, **kwargs):
             geometry_mesh_origin_rpy=geometry_mesh_origin_rpy,
             geometry_mesh_tcp_xyz=geometry_mesh_tcp_xyz,
             geometry_mesh_tcp_rpy=geometry_mesh_tcp_rpy,
+            ros_namespace=ros_namespace,
         )
     }
     robot_description = yaml.dump(robot_description)

@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="mbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="mbot_macro" params="ros2_control_plugin:='uf_robot_hardware/UFRobotSystemHardware'">
+  <xacro:macro name="mbot_macro" params="ros2_control_plugin:='uf_robot_hardware/UFRobotSystemHardware' ros_namespace:=''">
 
     <xacro:include filename="$(find mbot_demo)/urdf/mbot.urdf.xacro" />
     <xacro:mbot_urdf/>
@@ -18,7 +18,7 @@
     </xacro:unless> 
 
     <xacro:include filename="$(find mbot_demo)/urdf/mbot.gazebo.xacro" />
-    <xacro:mbot_gazebo/>
+    <xacro:mbot_gazebo ros_namespace="${ros_namespace}"/>
 
   </xacro:macro>
 

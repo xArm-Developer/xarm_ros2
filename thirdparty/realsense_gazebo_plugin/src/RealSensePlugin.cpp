@@ -118,6 +118,8 @@ void RealSensePlugin::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf)
       this->prefix = _sdf->GetValue()->GetAsString();
     } else if (name == "robotNamespace") {
       break;
+    } else if (name == "ros") {
+      // ROS 2 node configuration (namespace/remapping) is handled by gazebo_ros::Node::Get
     } else {
       throw std::runtime_error("Ivalid parameter for ReakSensePlugin");
     }

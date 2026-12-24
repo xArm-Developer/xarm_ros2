@@ -15,10 +15,11 @@ from launch.actions import OpaqueFunction
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-from uf_ros_lib.uf_robot_utils import get_xacro_content, generate_robot_api_params, generate_ros2_control_params_temp_file
+from uf_ros_lib.uf_robot_utils import get_xacro_content, generate_robot_api_params, generate_ros2_control_params_temp_file, normalize_namespace
 
 
 def launch_setup(context, *args, **kwargs):
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
     robot_ip = LaunchConfiguration('robot_ip', default='')
     report_type = LaunchConfiguration('report_type', default='normal')
     baud_checkset = LaunchConfiguration('baud_checkset', default=True)
@@ -70,7 +71,7 @@ def launch_setup(context, *args, **kwargs):
             prefix=prefix.perform(context), 
             add_gripper=add_gripper.perform(context) in ('True', 'true'),
             add_bio_gripper=add_bio_gripper.perform(context) in ('True', 'true'),
-            ros_namespace=LaunchConfiguration('ros_namespace', default='').perform(context),
+            ros_namespace=ros_namespace,
             robot_type=robot_type.perform(context)
         )
 
@@ -115,6 +116,7 @@ def launch_setup(context, *args, **kwargs):
                 geometry_mesh_origin_rpy=geometry_mesh_origin_rpy,
                 geometry_mesh_tcp_xyz=geometry_mesh_tcp_xyz,
                 geometry_mesh_tcp_rpy=geometry_mesh_tcp_rpy,
+                ros_namespace=ros_namespace,
             )
         }
     else:
@@ -123,7 +125,7 @@ def launch_setup(context, *args, **kwargs):
     robot_params = generate_robot_api_params(
         os.path.join(get_package_share_directory('xarm_api'), 'config', 'xarm_params.yaml'),
         os.path.join(get_package_share_directory('xarm_api'), 'config', 'xarm_user_params.yaml'),
-        LaunchConfiguration('ros_namespace', default='').perform(context), node_name='ufactory_driver',
+        ros_namespace, node_name='ufactory_driver',
         extra_robot_api_params_path=extra_robot_api_params_path.perform(context)
     )
 
