@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
-  <xacro:macro name="realsense_gazebo" params="prefix:=''">
+  <xacro:macro name="realsense_gazebo" params="prefix:='' ros_namespace:=''">
     <gazebo reference="${prefix}camera_depth_frame">
       <sensor name="${prefix}cameradepth" type="depth">
         <camera name="${prefix}camera">
@@ -100,6 +100,9 @@
     <gazebo>
       <plugin name="realsense_gazebo_camera" filename="librealsense_gazebo_plugin.so">
         <prefix>${prefix}camera</prefix>
+        <xacro:if value="${ros_namespace != ''}">
+          <ros><namespace>${ros_namespace}</namespace></ros>
+        </xacro:if>
         <depthUpdateRate>30.0</depthUpdateRate>
         <colorUpdateRate>30.0</colorUpdateRate>
         <infraredUpdateRate>30.0</infraredUpdateRate>
@@ -124,7 +127,8 @@
     </gazebo>
   </xacro:macro>
 
-  <xacro:macro name="realsense_ignition" params="prefix:=''">
+  <xacro:macro name="realsense_ignition" params="prefix:='' ros_namespace:=''">
+    <xacro:property name="camera_ns" value="${ros_namespace + '/' if ros_namespace != '' else ''}"/>
     <gazebo reference="${prefix}camera_depth_frame">
       <sensor name="${prefix}cameradepth" type="rgbd_camera">
         <camera name="${prefix}camera">
@@ -149,12 +153,12 @@
             <mean>0.0</mean>
             <stddev>0.100</stddev>
           </noise>
-           <!-- <camera_info_topic>${prefix}camera/depth/camera_info</camera_info_topic> -->
+           <!-- <camera_info_topic>${camera_ns}${prefix}camera/depth/camera_info</camera_info_topic> -->
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>0</visualize>
-        <topic>${prefix}camera/depth</topic>
+        <topic>${camera_ns}${prefix}camera/depth</topic>
       </sensor>
     </gazebo>
     <gazebo reference="${prefix}camera_color_frame">
@@ -177,12 +181,12 @@
             <mean>0.0</mean>
             <stddev>0.007</stddev>
           </noise>
-          <camera_info_topic>${prefix}camera/color/camera_info</camera_info_topic>
+          <camera_info_topic>${camera_ns}${prefix}camera/color/camera_info</camera_info_topic>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>1</visualize>
-        <topic>${prefix}camera/color/image_raw</topic>
+        <topic>${camera_ns}${prefix}camera/color/image_raw</topic>
         <enable_metrics>true</enable_metrics>
       </sensor>
     </gazebo>
@@ -204,12 +208,12 @@
             <mean>0.0</mean>
             <stddev>0.05</stddev>
           </noise>
-           <camera_info_topic>${prefix}camera/infra1/camera_info</camera_info_topic>
+           <camera_info_topic>${camera_ns}${prefix}camera/infra1/camera_info</camera_info_topic>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>0</visualize>
-        <topic>${prefix}camera/infra1/image_raw</topic>
+        <topic>${camera_ns}${prefix}camera/infra1/image_raw</topic>
       </sensor>
     </gazebo>
     <gazebo reference="${prefix}camera_right_ir_frame">
@@ -230,12 +234,12 @@
             <mean>0.0</mean>
             <stddev>0.05</stddev>
           </noise>
-          <camera_info_topic>${prefix}camera/infra2/camera_info</camera_info_topic>
+          <camera_info_topic>${camera_ns}${prefix}camera/infra2/camera_info</camera_info_topic>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>0</visualize>
-        <topic>${prefix}camera/infra2/image_raw</topic>
+        <topic>${camera_ns}${prefix}camera/infra2/image_raw</topic>
       </sensor>
     </gazebo>
     <gazebo>
@@ -247,7 +251,8 @@
     </gazebo>
   </xacro:macro>
 
-  <xacro:macro name="realsense_gz" params="prefix:=''">
+  <xacro:macro name="realsense_gz" params="prefix:='' ros_namespace:=''">
+    <xacro:property name="camera_ns" value="${ros_namespace + '/' if ros_namespace != '' else ''}"/>
     <gazebo reference="${prefix}camera_depth_frame">
       <sensor name="${prefix}cameradepth" type="rgbd_camera">
         <camera name="${prefix}camera">
@@ -272,12 +277,12 @@
             <mean>0.0</mean>
             <stddev>0.100</stddev>
           </noise>
-           <!-- <camera_info_topic>${prefix}camera/depth/camera_info</camera_info_topic> -->
+           <!-- <camera_info_topic>${camera_ns}${prefix}camera/depth/camera_info</camera_info_topic> -->
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>0</visualize>
-        <topic>${prefix}camera/depth</topic>
+        <topic>${camera_ns}${prefix}camera/depth</topic>
       </sensor>
     </gazebo>
     <gazebo reference="${prefix}camera_color_frame">
@@ -300,12 +305,12 @@
             <mean>0.0</mean>
             <stddev>0.007</stddev>
           </noise>
-          <camera_info_topic>${prefix}camera/color/camera_info</camera_info_topic>
+          <camera_info_topic>${camera_ns}${prefix}camera/color/camera_info</camera_info_topic>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>1</visualize>
-        <topic>${prefix}camera/color/image_raw</topic>
+        <topic>${camera_ns}${prefix}camera/color/image_raw</topic>
         <enable_metrics>true</enable_metrics>
       </sensor>
     </gazebo>
@@ -327,12 +332,12 @@
             <mean>0.0</mean>
             <stddev>0.05</stddev>
           </noise>
-           <camera_info_topic>${prefix}camera/infra1/camera_info</camera_info_topic>
+           <camera_info_topic>${camera_ns}${prefix}camera/infra1/camera_info</camera_info_topic>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>0</visualize>
-        <topic>${prefix}camera/infra1/image_raw</topic>
+        <topic>${camera_ns}${prefix}camera/infra1/image_raw</topic>
       </sensor>
     </gazebo>
     <gazebo reference="${prefix}camera_right_ir_frame">
@@ -353,12 +358,12 @@
             <mean>0.0</mean>
             <stddev>0.05</stddev>
           </noise>
-          <camera_info_topic>${prefix}camera/infra2/camera_info</camera_info_topic>
+          <camera_info_topic>${camera_ns}${prefix}camera/infra2/camera_info</camera_info_topic>
         </camera>
         <always_on>1</always_on>
         <update_rate>30</update_rate>
         <visualize>0</visualize>
-        <topic>${prefix}camera/infra2/image_raw</topic>
+        <topic>${camera_ns}${prefix}camera/infra2/image_raw</topic>
       </sensor>
     </gazebo>
     <gazebo>

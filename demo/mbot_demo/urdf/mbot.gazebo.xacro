@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="mbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="mbot_gazebo" params="">
+  <xacro:macro name="mbot_gazebo" params="ros_namespace:=''">
     <gazebo reference="base_footprint">
       <turnGravityOff>false</turnGravityOff>
     </gazebo>
@@ -38,8 +38,11 @@
       </plugin> -->
       <xacro:property name="wheel_radius" value="0.06"/>
       <xacro:property name="wheel_joint_y" value="0.19"/>
-      <plugin name="differential_drive_controller" 
-              filename="libgazebo_ros_diff_drive.so">                
+      <plugin name="differential_drive_controller"
+              filename="libgazebo_ros_diff_drive.so">
+        <xacro:if value="${ros_namespace != ''}">
+          <ros><namespace>${ros_namespace}</namespace></ros>
+        </xacro:if>
         <update_rate>30</update_rate>
         <left_joint>left_wheel_joint</left_joint>
         <right_joint>right_wheel_joint</right_joint>
