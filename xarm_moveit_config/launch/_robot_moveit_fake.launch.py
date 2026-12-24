@@ -16,7 +16,7 @@ from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.substitutions import FindPackageShare
 from launch_ros.actions import Node
 from uf_ros_lib.moveit_configs_builder import MoveItConfigsBuilder
-from uf_ros_lib.uf_robot_utils import generate_ros2_control_params_temp_file
+from uf_ros_lib.uf_robot_utils import generate_ros2_control_params_temp_file, normalize_namespace
 
 
 def launch_setup(context, *args, **kwargs):
@@ -55,7 +55,7 @@ def launch_setup(context, *args, **kwargs):
     geometry_mesh_tcp_rpy = LaunchConfiguration('geometry_mesh_tcp_rpy', default='"0 0 0"')
 
     no_gui_ctrl = LaunchConfiguration('no_gui_ctrl', default=False)
-    ros_namespace = LaunchConfiguration('ros_namespace', default='').perform(context)
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
 
     ros2_control_plugin = 'uf_robot_hardware/UFRobotFakeSystemHardware'
     controllers_name = 'fake_controllers'

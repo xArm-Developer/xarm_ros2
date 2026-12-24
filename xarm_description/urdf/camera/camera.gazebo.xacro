@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://ros.org/wiki/xacro">
 
-  <xacro:macro name="camera_gazebo" params="prefix">
+  <xacro:macro name="camera_gazebo" params="prefix ros_namespace:=''">
     <link name="${prefix}link_camera">
       <inertial>
         <origin xyz="0 0 0" rpy="0 0 0" />
@@ -59,7 +59,12 @@
         <plugin name="gazebo_camera" filename="libgazebo_ros_camera.so">
           <xacro:if value="${is_ros2}">
             <ros>
-              <namespace>/</namespace>
+              <xacro:if value="${ros_namespace != ''}">
+                <namespace>${ros_namespace}</namespace>
+              </xacro:if>
+              <xacro:unless value="${ros_namespace != ''}">
+                <namespace>/</namespace>
+              </xacro:unless>
               <remapping>image_raw:=image_raw</remapping>
               <remapping>camera_info:=camera_info</remapping>
             </ros>

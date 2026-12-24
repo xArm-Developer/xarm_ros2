@@ -5,11 +5,12 @@ from launch_ros.actions import Node
 from launch.actions import OpaqueFunction
 from launch_ros.substitutions import FindPackageShare
 from ament_index_python.packages import get_package_share_directory
-from uf_ros_lib.uf_robot_utils import generate_dual_ros2_control_params_temp_file
+from uf_ros_lib.uf_robot_utils import generate_dual_ros2_control_params_temp_file, normalize_namespace
 from uf_ros_lib.moveit_configs_builder import DualMoveItConfigsBuilder
 
 
 def launch_setup(context, *args, **kwargs):
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
     dof = LaunchConfiguration('dof', default=7)
     dof_1 = LaunchConfiguration('dof_1', default=dof)
     dof_2 = LaunchConfiguration('dof_2', default=dof)
@@ -41,7 +42,8 @@ def launch_setup(context, *args, **kwargs):
         add_gripper_2=add_gripper_2.perform(context) in ('True', 'true'),
         add_bio_gripper_1=add_bio_gripper_1.perform(context) in ('True', 'true'),
         add_bio_gripper_2=add_bio_gripper_2.perform(context) in ('True', 'true'),
-        robot_type_1=robot_type_1.perform(context), 
+        ros_namespace=ros_namespace,
+        robot_type_1=robot_type_1.perform(context),
         robot_type_2=robot_type_2.perform(context), 
     )
 
@@ -70,6 +72,10 @@ def launch_setup(context, *args, **kwargs):
         executable='move_group',
         output='screen',
         parameters=[moveit_config.to_dict()],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     # Launch RViz
@@ -87,21 +93,33 @@ def launch_setup(context, *args, **kwargs):
             moveit_config.planning_pipelines,
             moveit_config.joint_limits,
         ],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     static_tf_1 = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
-        name='static_transform_publisher',
+        name='{}static_transform_publisher'.format(prefix_1.perform(context)),
         output='screen',
         arguments=['0', '0', '0', '0', '0', '0', 'world', '{}link_base'.format(prefix_1.perform(context))],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
     static_tf_2 = Node(
         package='tf2_ros',
         executable='static_transform_publisher',
-        name='static_transform_publisher',
+        name='{}static_transform_publisher'.format(prefix_2.perform(context)),
         output='screen',
         arguments=['0', '0', '0', '0', '0', '0', 'world', '{}link_base'.format(prefix_2.perform(context))],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     # Publish TF
@@ -111,6 +129,10 @@ def launch_setup(context, *args, **kwargs):
         name='robot_state_publisher',
         output='screen',
         parameters=[moveit_config.robot_description],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     ros2_control_node = Node(
@@ -143,7 +165,7 @@ def launch_setup(context, *args, **kwargs):
         output='screen',
         arguments=[
             'joint_state_broadcaster',
-            '--controller-manager', '/controller_manager'
+            '--controller-manager', '{}/controller_manager'.format(ros_namespace)
         ],
     )
 
@@ -155,7 +177,7 @@ def launch_setup(context, *args, **kwargs):
             output='screen',
             arguments=[
                 controller,
-                '--controller-manager', '/controller_manager'
+                '--controller-manager', '{}/controller_manager'.format(ros_namespace)
             ],
         ))
     

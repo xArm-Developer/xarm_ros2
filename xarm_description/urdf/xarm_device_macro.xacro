@@ -17,7 +17,8 @@
     attach_rpy:='0 0 0'
     create_attach_link:=true
     ros2_control_params:=''
-    load_gazebo_plugin:=false 
+    ros_namespace:=''
+    load_gazebo_plugin:=false
     add_realsense_d435i:=false
     add_d435i_links:=true
     use_gazebo_camera:=false
@@ -220,17 +221,17 @@
         <xacro:include filename="$(find xarm_description)/urdf/camera/realsense.gazebo.xacro" />
         <xacro:if value="${is_ros2}">
           <xacro:if value="${ros2_control_plugin == 'gz_ros2_control/GazeboSimSystem'}">
-            <xacro:realsense_gz prefix="${prefix}" />
+            <xacro:realsense_gz prefix="${prefix}" ros_namespace="${ros_namespace}" />
           </xacro:if>
           <xacro:if value="${ros2_control_plugin == 'ign_ros2_control/IgnitionSystem'}">
-            <xacro:realsense_ignition prefix="${prefix}" />
+            <xacro:realsense_ignition prefix="${prefix}" ros_namespace="${ros_namespace}" />
           </xacro:if>
           <xacro:if value="${ros2_control_plugin == 'gazebo_ros2_control/GazeboSystem'}">
-            <xacro:realsense_gazebo prefix="${prefix}" />
+            <xacro:realsense_gazebo prefix="${prefix}" ros_namespace="${ros_namespace}" />
           </xacro:if>
         </xacro:if>
         <xacro:unless value="${is_ros2}">
-          <xacro:realsense_gazebo prefix="${prefix}" />
+          <xacro:realsense_gazebo prefix="${prefix}" ros_namespace="${ros_namespace}" />
         </xacro:unless>
       </xacro:if>
     </xacro:if>
@@ -247,16 +248,16 @@
       <xacro:if value="${robot_type == 'lite'}">
         <!-- Load Lite Gripper Model URDF -->
         <xacro:include filename="$(find xarm_description)/urdf/gripper/uflite_gripper_macro.xacro" />
-        <xacro:uflite_gripper_macro prefix="${prefix}" attach_to="${prefix}link_eef" 
-          ros2_control_plugin="${ros2_control_plugin}" dof="${dof}" hard_interface="${hard_interface}" 
-          gripper_version="${gripper_version}" />
+        <xacro:uflite_gripper_macro prefix="${prefix}" attach_to="${prefix}link_eef"
+          ros2_control_plugin="${ros2_control_plugin}" dof="${dof}" hard_interface="${hard_interface}"
+          gripper_version="${gripper_version}" robot_namespace="${ros_namespace}" />
       </xacro:if>
       <xacro:unless value="${robot_type == 'lite'}">
         <!-- Load XArm Gripper Model URDF -->
         <xacro:include filename="$(find xarm_description)/urdf/gripper/xarm_gripper_macro.xacro" />
-        <xacro:xarm_gripper_macro prefix="${prefix}" attach_to="${prefix}link_eef" 
-          ros2_control_plugin="${ros2_control_plugin}" dof="${dof}" hard_interface="${hard_interface}" 
-          gripper_version="${gripper_version}" />
+        <xacro:xarm_gripper_macro prefix="${prefix}" attach_to="${prefix}link_eef"
+          ros2_control_plugin="${ros2_control_plugin}" dof="${dof}" hard_interface="${hard_interface}"
+          gripper_version="${gripper_version}" robot_namespace="${ros_namespace}" />
       </xacro:unless>
     </xacro:if>
 
@@ -264,9 +265,9 @@
       <xacro:unless value="${robot_type == 'lite'}">
         <!-- Load BIO Gripper Model URDF -->
         <xacro:include filename="$(find xarm_description)/urdf/gripper/bio_gripper_macro.xacro" />
-        <xacro:bio_gripper_macro prefix="${prefix}" attach_to="${prefix}link_eef" 
-          ros2_control_plugin="${ros2_control_plugin}" dof="${dof}" hard_interface="${hard_interface}" 
-          gripper_version="${gripper_version}" />
+        <xacro:bio_gripper_macro prefix="${prefix}" attach_to="${prefix}link_eef"
+          ros2_control_plugin="${ros2_control_plugin}" dof="${dof}" hard_interface="${hard_interface}"
+          gripper_version="${gripper_version}" robot_namespace="${ros_namespace}" />
       </xacro:unless>
     </xacro:if>
 
@@ -310,13 +311,13 @@
           <xacro:property name="new_ros2_control_params" value="${ros2_control_params}"/>
         </xacro:if>
         <xacro:if value="${ros2_control_plugin == 'gz_ros2_control/GazeboSimSystem'}">
-          <xacro:gz_ros2_control_plugin ros2_control_params="${new_ros2_control_params}"/>
+          <xacro:gz_ros2_control_plugin ros2_control_params="${new_ros2_control_params}" ros_namespace="${ros_namespace}"/>
         </xacro:if>
         <xacro:if value="${ros2_control_plugin == 'ign_ros2_control/IgnitionSystem'}">
-          <xacro:ignition_ros2_control_plugin prefix="${prefix}" ros2_control_params="${new_ros2_control_params}"/>
+          <xacro:ignition_ros2_control_plugin prefix="${prefix}" ros2_control_params="${new_ros2_control_params}" ros_namespace="${ros_namespace}"/>
         </xacro:if>
         <xacro:if value="${ros2_control_plugin == 'gazebo_ros2_control/GazeboSystem'}">
-          <xacro:gazebo_ros2_control_plugin ros2_control_params="${new_ros2_control_params}"/>
+          <xacro:gazebo_ros2_control_plugin ros2_control_params="${new_ros2_control_params}" ros_namespace="${ros_namespace}"/>
         </xacro:if>
       </xacro:if>
       <xacro:unless value="${is_ros2}">
@@ -326,7 +327,7 @@
 
     <xacro:if value="${use_gazebo_camera}">
       <xacro:include filename="$(find xarm_description)/urdf/camera/camera.gazebo.xacro" />
-      <xacro:camera_gazebo prefix="${prefix}" />
+      <xacro:camera_gazebo prefix="${prefix}" ros_namespace="${ros_namespace}" />
     </xacro:if>
 
     <xacro:device_macro_end />

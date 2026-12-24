@@ -20,7 +20,7 @@ from launch.conditions import IfCondition
 from launch_ros.substitutions import FindPackageShare
 from launch.event_handlers import OnProcessExit, OnProcessStart
 from launch.actions import OpaqueFunction
-from uf_ros_lib.uf_robot_utils import get_xacro_content, generate_ros2_control_params_temp_file
+from uf_ros_lib.uf_robot_utils import get_xacro_content, generate_ros2_control_params_temp_file, normalize_namespace
 
     
 def launch_setup(context, *args, **kwargs):
@@ -64,7 +64,12 @@ def launch_setup(context, *args, **kwargs):
     show_rviz = LaunchConfiguration('show_rviz', default=False)
     no_gui_ctrl = LaunchConfiguration('no_gui_ctrl', default=False)
 
-    ros_namespace = LaunchConfiguration('ros_namespace', default='').perform(context)
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
+    robot_name = LaunchConfiguration('robot_name', default='').perform(context)
+    if not robot_name:
+        robot_name = 'UF_ROBOT' if not ros_namespace else 'UF_ROBOT_{}'.format(ros_namespace.strip('/').replace('/', '_'))
+    robot_description_topic = '{}/robot_description'.format(ros_namespace) if ros_namespace else 'robot_description'
+    camera_topic_prefix = '{}{}'.format(ros_namespace + '/' if ros_namespace else '/', prefix.perform(context))
     moveit_config_dump = LaunchConfiguration('moveit_config_dump', default='')
 
     gz_type = LaunchConfiguration('gz_type', default='ign').perform(context)
@@ -109,6 +114,7 @@ def launch_setup(context, *args, **kwargs):
                 kinematics_suffix=kinematics_suffix,
                 ros2_control_plugin=ros2_control_plugin,
                 ros2_control_params=ros2_control_params,
+                ros_namespace=ros_namespace,
                 gripper_version=gripper_version,
                 add_gripper=add_gripper,
                 add_vacuum_gripper=add_vacuum_gripper,
@@ -160,9 +166,9 @@ def launch_setup(context, *args, **kwargs):
             executable="create",
             output='screen',
             arguments=[
-                '-topic', 'robot_description',
+                '-topic', robot_description_topic,
                 # '-name', '{}'.format(xarm_type),
-                '-name', 'UF_ROBOT',
+                '-name', robot_name,
                 '-x', '-0.2',
                 '-y', '-0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
                 '-z', '1.021',
@@ -180,15 +186,15 @@ def launch_setup(context, *args, **kwargs):
         ]
         if add_realsense_d435i.perform(context) == 'true':
             args.extend([
-                '/camera/color/image_raw@sensor_msgs/msg/Image@gz.msgs.Image',
-                '/camera/color/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo',
-                '/camera/infra1/image_raw@sensor_msgs/msg/Image@gz.msgs.Image',
-                '/camera/infra1/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo',
-                '/camera/infra2/image_raw@sensor_msgs/msg/Image@gz.msgs.Image',
-                '/camera/infra2/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo',
-                '/camera/depth/points@sensor_msgs/msg/PointCloud2@gz.msgs.PointCloudPacked',
-                '/camera/depth/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo',
-                '/camera/depth/image@sensor_msgs/msg/Image@gz.msgs.Image',
+                '{}camera/color/image_raw@sensor_msgs/msg/Image@gz.msgs.Image'.format(camera_topic_prefix),
+                '{}camera/color/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/infra1/image_raw@sensor_msgs/msg/Image@gz.msgs.Image'.format(camera_topic_prefix),
+                '{}camera/infra1/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/infra2/image_raw@sensor_msgs/msg/Image@gz.msgs.Image'.format(camera_topic_prefix),
+                '{}camera/infra2/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/depth/points@sensor_msgs/msg/PointCloud2@gz.msgs.PointCloudPacked'.format(camera_topic_prefix),
+                '{}camera/depth/camera_info@sensor_msgs/msg/CameraInfo@gz.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/depth/image@sensor_msgs/msg/Image@gz.msgs.Image'.format(camera_topic_prefix),
             ])
         gz_bridge = Node(
             package='ros_gz_bridge',
@@ -215,9 +221,9 @@ def launch_setup(context, *args, **kwargs):
             executable="create",
             output='screen',
             arguments=[
-                '-topic', 'robot_description',
+                '-topic', robot_description_topic,
                 # '-name', '{}'.format(xarm_type),
-                '-name', 'UF_ROBOT',
+                '-name', robot_name,
                 '-x', '-0.2',
                 '-y', '-0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
                 '-z', '1.021',
@@ -235,15 +241,15 @@ def launch_setup(context, *args, **kwargs):
         ]
         if add_realsense_d435i.perform(context) == 'true':
             args.extend([
-                '/camera/color/image_raw@sensor_msgs/msg/Image@ignition.msgs.Image',
-                '/camera/color/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo',
-                '/camera/infra1/image_raw@sensor_msgs/msg/Image@ignition.msgs.Image',
-                '/camera/infra1/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo',
-                '/camera/infra2/image_raw@sensor_msgs/msg/Image@ignition.msgs.Image',
-                '/camera/infra2/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo',
-                '/camera/depth/points@sensor_msgs/msg/PointCloud2@ignition.msgs.PointCloudPacked',
-                '/camera/depth/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo',
-                '/camera/depth/image@sensor_msgs/msg/Image@ignition.msgs.Image',
+                '{}camera/color/image_raw@sensor_msgs/msg/Image@ignition.msgs.Image'.format(camera_topic_prefix),
+                '{}camera/color/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/infra1/image_raw@sensor_msgs/msg/Image@ignition.msgs.Image'.format(camera_topic_prefix),
+                '{}camera/infra1/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/infra2/image_raw@sensor_msgs/msg/Image@ignition.msgs.Image'.format(camera_topic_prefix),
+                '{}camera/infra2/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/depth/points@sensor_msgs/msg/PointCloud2@ignition.msgs.PointCloudPacked'.format(camera_topic_prefix),
+                '{}camera/depth/camera_info@sensor_msgs/msg/CameraInfo@ignition.msgs.CameraInfo'.format(camera_topic_prefix),
+                '{}camera/depth/image@sensor_msgs/msg/Image@ignition.msgs.Image'.format(camera_topic_prefix),
             ])
         gz_bridge = Node(
             package='ros_ign_bridge',
@@ -271,9 +277,9 @@ def launch_setup(context, *args, **kwargs):
             executable="spawn_entity.py",
             output='screen',
             arguments=[
-                '-topic', 'robot_description',
+                '-topic', robot_description_topic,
                 # '-entity', '{}'.format(xarm_type),
-                '-entity', 'UF_ROBOT',
+                '-entity', robot_name,
                 '-x', '-0.2',
                 '-y', '-0.54' if robot_type.perform(context) == 'uf850' else '-0.5',
                 '-z', '1.021',

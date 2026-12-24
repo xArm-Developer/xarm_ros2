@@ -34,7 +34,19 @@ def load_yaml(path):
     return {}
 
 
+def normalize_namespace(ros_namespace):
+    if not ros_namespace:
+        return ''
+    namespace = ros_namespace.strip()
+    if not namespace or namespace == '/':
+        return ''
+    if not namespace.startswith('/'):
+        namespace = '/' + namespace
+    return namespace.rstrip('/')
+
+
 def generate_robot_api_params(robot_default_params_path, robot_user_params_path=None, ros_namespace='', node_name='ufactory_driver'):
+    ros_namespace = normalize_namespace(ros_namespace)
     if not os.path.exists(robot_user_params_path):
         robot_user_params_path = None
     if ros_namespace or (robot_user_params_path is not None and robot_default_params_path != robot_user_params_path):
