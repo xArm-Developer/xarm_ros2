@@ -22,6 +22,10 @@
   <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>joint_trajectory_controller</exec_depend>
   <exec_depend>diff_drive_controller</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>xarm_description</exec_depend>
+  <exec_depend>xarm_controller</exec_depend>
+  <exec_depend>xarm_moveit_config</exec_depend>
   <exec_depend>uf_ros_lib</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>

@@ -192,9 +192,9 @@ def launch_setup(context, *args, **kwargs):
     )
 
     # robot gazebo launch
-    # xarm_gazebo/launch/_dual_robot_beside_table_gz.launch.py
+    # xarm_gazebo/launch/_dual_robot_beside_table_gazebo.launch.py
     robot_gazebo_launch = IncludeLaunchDescription(
-        PythonLaunchDescriptionSource(PathJoinSubstitution([FindPackageShare('xarm_gazebo'), 'launch', '_dual_robot_beside_table_gz.launch.py'])),
+        PythonLaunchDescriptionSource(PathJoinSubstitution([FindPackageShare('xarm_gazebo'), 'launch', '_dual_robot_beside_table_gazebo.launch.py'])),
         launch_arguments={
             'dof_1': dof_1,
             'dof_2': dof_2,
@@ -206,6 +206,7 @@ def launch_setup(context, *args, **kwargs):
             'load_controller': 'true',
             'show_rviz': 'true',
             'no_gui_ctrl': no_gui_ctrl,
+            'gz_type': 'gz',
         }.items(),
     )
 

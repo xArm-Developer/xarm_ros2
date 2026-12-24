@@ -17,8 +17,13 @@ endif()
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
-find_package(gz-sim8 REQUIRED)
-find_package(sdformat14 REQUIRED)
+# Gazebo Sim / sdformat major versions; defaults match ROS 2 Jazzy (Gazebo Harmonic).
+# Override for newer Gazebo releases, e.g. -DGZ_SIM_MAJOR=10 for Gazebo Jetty,
+# together with the matching sdformat major version.
+set(GZ_SIM_MAJOR "8" CACHE STRING "Gazebo Sim major version")
+set(SDFORMAT_MAJOR "14" CACHE STRING "sdformat major version")
+find_package(gz-sim${GZ_SIM_MAJOR} REQUIRED)
+find_package(sdformat${SDFORMAT_MAJOR} REQUIRED)
 
 # uncomment the following section in order to fill in
 # further dependencies manually.
@@ -49,7 +54,7 @@ target_compile_features(gazebo_mimic_joint_plugin PRIVATE cxx_std_17)
 
 # Link dependencies
 target_link_libraries(gazebo_mimic_joint_plugin
-  gz-sim8::gz-sim8
+  gz-sim${GZ_SIM_MAJOR}::gz-sim${GZ_SIM_MAJOR}
 )
 
 # Install the plugin library
