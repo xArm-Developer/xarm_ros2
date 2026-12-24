@@ -18,6 +18,7 @@
 
   <xacro:arg name="ros2_control_plugin" default="uf_robot_hardware/UFRobotSystemHardware"/>
   <xacro:arg name="ros2_control_params" default=""/>
+  <xacro:arg name="ros_namespace" default=""/>
 
   <xacro:arg name="add_realsense_d435i" default="false"/>
   <xacro:arg name="add_d435i_links" default="true"/>
@@ -54,7 +55,7 @@
     add_gripper="$(arg add_gripper)" add_vacuum_gripper="$(arg add_vacuum_gripper)" 
     add_bio_gripper="$(arg add_bio_gripper)" dof="$(arg dof)" 
     ros2_control_plugin="$(arg ros2_control_plugin)" robot_type="$(arg robot_type)" 
-    load_gazebo_plugin="true" ros2_control_params="$(arg ros2_control_params)"
+    load_gazebo_plugin="true" ros2_control_params="$(arg ros2_control_params)" ros_namespace="$(arg ros_namespace)"
     add_realsense_d435i="$(arg add_realsense_d435i)" 
     add_d435i_links="$(arg add_d435i_links)" 
     add_other_geometry="$(arg add_other_geometry)" 

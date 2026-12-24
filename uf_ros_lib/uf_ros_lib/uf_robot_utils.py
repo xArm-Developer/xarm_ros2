@@ -75,6 +75,7 @@ def load_abspath_yaml(path):
 
 
 def generate_robot_api_params(default_robot_api_params_path, user_robot_api_params_path=None, ros_namespace='', node_name='ufactory_driver', extra_robot_api_params_path=None):
+    ros_namespace = normalize_namespace(ros_namespace)
     if not user_robot_api_params_path or not os.path.exists(user_robot_api_params_path):
         user_robot_api_params_path = None
     if not extra_robot_api_params_path or not os.path.exists(extra_robot_api_params_path):
@@ -142,6 +143,26 @@ def add_prefix_to_ros2_control_params(prefix, ros2_control_params):
             controller_manager_ros__parameters[new_name] = controller_manager_ros__parameters.pop(name)
 
 
+def normalize_namespace(ros_namespace):
+    if not ros_namespace:
+        return ''
+    namespace = ros_namespace.strip()
+    if not namespace or namespace == '/':
+        return ''
+    if not namespace.startswith('/'):
+        namespace = '/' + namespace
+    return namespace.rstrip('/')
+
+
+def add_namespace_to_ros2_control_params(ros_namespace, ros2_control_params):
+    namespace = normalize_namespace(ros_namespace)
+    if not namespace:
+        return ros2_control_params
+    return {
+        namespace: ros2_control_params
+    }
+
+
 def generate_ros2_control_params_temp_file(ros2_control_params_path, prefix='', add_gripper=False, add_bio_gripper=False, ros_namespace='', update_rate=None, robot_type='xarm', use_sim_time=False):
     if ros_namespace or prefix or add_gripper or add_bio_gripper or update_rate:
         with open(ros2_control_params_path, 'r') as f:
@@ -172,10 +193,7 @@ def generate_ros2_control_params_temp_file(ros2_control_params_path, prefix='', 
                         ros2_control_params_yaml[name] = gripper_control_params_yaml[name]
                 
         add_prefix_to_ros2_control_params(prefix, ros2_control_params_yaml)
-        if ros_namespace:
-            ros2_control_params_yaml = {
-                ros_namespace: ros2_control_params_yaml
-            }
+        ros2_control_params_yaml = add_namespace_to_ros2_control_params(ros_namespace, ros2_control_params_yaml)
         with NamedTemporaryFile(mode='w', prefix='launch_params_', delete=False) as h:
             yaml.dump(ros2_control_params_yaml, h, default_flow_style=False)
             return h.name
@@ -249,10 +267,7 @@ def generate_dual_ros2_control_params_temp_file(
     ros2_control_params_yaml.update(ros2_control_params_yaml_2)
     ros2_control_params_yaml['controller_manager']['ros__parameters'].update(ros2_control_params_yaml_1['controller_manager']['ros__parameters'])
     ros2_control_params_yaml['controller_manager']['ros__parameters'].update(ros2_control_params_yaml_2['controller_manager']['ros__parameters'])
-    if ros_namespace:
-        ros2_control_params_yaml = {
-            ros_namespace: ros2_control_params_yaml
-        }
+    ros2_control_params_yaml = add_namespace_to_ros2_control_params(ros_namespace, ros2_control_params_yaml)
     with NamedTemporaryFile(mode='w', prefix='launch_params_', delete=False) as h:
         yaml.dump(ros2_control_params_yaml, h, default_flow_style=False)
         return h.name

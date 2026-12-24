@@ -1,4 +1,5 @@
 #include "realsense_gazebo_plugin/gazebo_ros_realsense.h"
+#include <gazebo_ros/node.hpp>
 #include <sensor_msgs/fill_image.hpp>
 #include <sensor_msgs/image_encodings.hpp>
 #include <sensor_msgs/point_cloud2_iterator.hpp>
@@ -28,7 +29,7 @@ GazeboRosRealsense::~GazeboRosRealsense()
 void GazeboRosRealsense::Load(physics::ModelPtr _model, sdf::ElementPtr _sdf)
 {
 
-  this->node_ = rclcpp::Node::make_shared("GazeboRealsenseNode");
+  this->node_ = gazebo_ros::Node::Get(_sdf);
 
   // Make sure the ROS node for Gazebo has already been initialized
   if (!rclcpp::ok()) {
