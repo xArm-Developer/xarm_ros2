@@ -23,8 +23,13 @@
         <offset>${offset}</offset>
         <sensitiveness>${sensitiveness}</sensitiveness>   <!-- if absolute difference between setpoint and process value is below this threshold, do nothing; 0.0 = disable [rad] -->
         <maxEffort>${max_effort}</maxEffort>              <!-- only taken into account if has_pid:=true [Nm] -->
+        <xacro:if value="${is_ros2 and robot_namespace != ''}">
+          <ros>
+            <namespace>${robot_namespace}</namespace>
+          </ros>
+        </xacro:if>
         <xacro:if value="${not is_ros2 and robot_namespace != ''}">
-          <robotNamespace>($robot_namespace)</robotNamespace>
+          <robotNamespace>${robot_namespace}</robotNamespace>
         </xacro:if>
       </plugin>
     </gazebo>

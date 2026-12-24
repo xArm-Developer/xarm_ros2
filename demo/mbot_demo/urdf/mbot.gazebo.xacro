@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <robot name="mbot" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:macro name="mbot_gazebo" params="">
+  <xacro:macro name="mbot_gazebo" params="ros_namespace:=''">
     <gazebo reference="base_footprint">
       <turnGravityOff>false</turnGravityOff>
     </gazebo>

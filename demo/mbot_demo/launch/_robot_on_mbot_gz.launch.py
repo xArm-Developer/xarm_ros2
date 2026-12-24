@@ -19,6 +19,7 @@ from launch.conditions import IfCondition
 from launch_ros.substitutions import FindPackageShare
 from launch.event_handlers import OnProcessExit, OnProcessStart
 from launch.actions import OpaqueFunction
+from uf_ros_lib.uf_robot_utils import normalize_namespace
 
     
 def launch_setup(context, *args, **kwargs):
@@ -29,7 +30,11 @@ def launch_setup(context, *args, **kwargs):
     robot_type = LaunchConfiguration('robot_type', default='xarm')
     show_rviz = LaunchConfiguration('show_rviz', default=False)
 
-    ros_namespace = LaunchConfiguration('ros_namespace', default='').perform(context)
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
+    robot_name = LaunchConfiguration('robot_name', default='').perform(context)
+    if not robot_name:
+        robot_name = 'mbot_with_xarm' if not ros_namespace else 'mbot_with_xarm_{}'.format(ros_namespace.strip('/').replace('/', '_'))
+    robot_description_topic = '{}/robot_description'.format(ros_namespace) if ros_namespace else 'robot_description'
     rviz_config = LaunchConfiguration('rviz_config', default='')
     moveit_config_dump = LaunchConfiguration('moveit_config_dump', default='')
 
@@ -68,8 +73,8 @@ def launch_setup(context, *args, **kwargs):
         executable="create",
         output='screen',
         arguments=[
-            '-topic', 'robot_description',
-            '-name', 'mbot_with_xarm',
+            '-topic', robot_description_topic,
+            '-name', robot_name,
         ],
         parameters=[{'use_sim_time': True}],
     )

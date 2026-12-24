@@ -148,7 +148,7 @@ from ament_index_python import get_package_share_directory
 from launch.substitutions import LaunchConfiguration
 from launch_param_builder import ParameterBuilder, load_yaml, load_xacro
 from launch_param_builder.utils import ParameterBuilderFileNotFoundError
-from uf_ros_lib.uf_robot_utils import get_xacro_command
+from uf_ros_lib.uf_robot_utils import get_xacro_command, normalize_namespace
 from uf_ros_lib.parameter_descriptions import YamlParameterValue
 from uf_ros_lib.substitutions.common import CommonYAML, DualCommonYAML
 from uf_ros_lib.substitutions.joint_limits import JointLimitsYAML, DualJointLimitsYAML
@@ -257,6 +257,7 @@ class MoveItConfigsBuilder(ParameterBuilder):
         kinematics_suffix = get_param_str('kinematics_suffix', '')
         ros2_control_plugin = get_param_str('ros2_control_plugin', 'uf_robot_hardware/UFRobotSystemHardware')
         ros2_control_params = get_param_str('ros2_control_params', '')
+        ros_namespace = normalize_namespace(get_param_str('ros_namespace', LaunchConfiguration('ros_namespace', default='') if context is not None else ''))
         gripper_version = get_param_str('gripper_version', 'G1')
         add_gripper = get_param_str('add_gripper', False)
         add_vacuum_gripper = get_param_str('add_vacuum_gripper', False)
@@ -305,6 +306,7 @@ class MoveItConfigsBuilder(ParameterBuilder):
             'kinematics_suffix': kinematics_suffix,
             'ros2_control_plugin': ros2_control_plugin,
             'ros2_control_params': ros2_control_params,
+            'ros_namespace': ros_namespace,
             'gripper_version': gripper_version,
             'add_gripper': add_gripper,
             'add_vacuum_gripper': add_vacuum_gripper,
@@ -903,6 +905,7 @@ class DualMoveItConfigsBuilder(ParameterBuilder):
         kinematics_suffix_2 = get_param_str('kinematics_suffix_2', kinematics_suffix)
         ros2_control_plugin = get_param_str('ros2_control_plugin', 'uf_robot_hardware/UFRobotSystemHardware')
         ros2_control_params = get_param_str('ros2_control_params', '')
+        ros_namespace = normalize_namespace(get_param_str('ros_namespace', LaunchConfiguration('ros_namespace', default='') if context is not None else ''))
         gripper_version = get_param_str('gripper_version', 'G1')
         gripper_version_1 = get_param_str('gripper_version_1', gripper_version)
         gripper_version_2 = get_param_str('gripper_version_2', gripper_version)
@@ -1002,6 +1005,7 @@ class DualMoveItConfigsBuilder(ParameterBuilder):
             'kinematics_suffix_2': kinematics_suffix_2,
             'ros2_control_plugin': ros2_control_plugin,
             'ros2_control_params': ros2_control_params,
+            'ros_namespace': ros_namespace,
             'gripper_version_1': gripper_version_1,
             'gripper_version_2': gripper_version_2,
             'add_gripper_1': add_gripper_1,

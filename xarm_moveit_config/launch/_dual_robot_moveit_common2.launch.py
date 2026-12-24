@@ -43,6 +43,10 @@ def launch_setup(context, *args, **kwargs):
             moveit_config_dict,
             {'use_sim_time': use_sim_time},
         ],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     # rviz with moveit configuration
@@ -86,6 +90,10 @@ def launch_setup(context, *args, **kwargs):
         output='screen',
         arguments=xyz_1 + rpy_1 + ['world', link_base_1],
         parameters=[{'use_sim_time': use_sim_time}],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
     static_tf_2 = Node(
         package='tf2_ros',
@@ -94,6 +102,10 @@ def launch_setup(context, *args, **kwargs):
         output='screen',
         arguments=xyz_2 + rpy_2 + ['world', link_base_2],
         parameters=[{'use_sim_time': use_sim_time}],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     return [
