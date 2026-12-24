@@ -14,10 +14,11 @@ from launch.actions import OpaqueFunction, DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
-from uf_ros_lib.uf_robot_utils import get_xacro_content
+from uf_ros_lib.uf_robot_utils import get_xacro_content, normalize_namespace
 
 
 def launch_setup(context, *args, **kwargs):
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
     prefix = LaunchConfiguration('prefix', default='')
     hw_ns = LaunchConfiguration('hw_ns', default='xarm')
     limited = LaunchConfiguration('limited', default=False)
@@ -97,6 +98,7 @@ def launch_setup(context, *args, **kwargs):
                 geometry_mesh_origin_rpy=geometry_mesh_origin_rpy,
                 geometry_mesh_tcp_xyz=geometry_mesh_tcp_xyz,
                 geometry_mesh_tcp_rpy=geometry_mesh_tcp_rpy,
+                ros_namespace=ros_namespace,
             )
         }
     else:

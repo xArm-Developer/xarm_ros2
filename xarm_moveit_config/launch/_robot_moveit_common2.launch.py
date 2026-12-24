@@ -44,6 +44,10 @@ def launch_setup(context, *args, **kwargs):
             moveit_config_dict,
             {'use_sim_time': use_sim_time},
         ],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     # rviz with moveit configuration
@@ -86,6 +90,10 @@ def launch_setup(context, *args, **kwargs):
         output='screen',
         arguments=args,
         parameters=[{'use_sim_time': use_sim_time}],
+        remappings=[
+            ('/tf', 'tf'),
+            ('/tf_static', 'tf_static'),
+        ],
     )
 
     robot_planner_node_launch = IncludeLaunchDescription(

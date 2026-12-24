@@ -19,7 +19,7 @@ from launch_ros.descriptions import ComposableNode
 from launch_ros.actions import Node
 from launch.event_handlers import OnProcessExit
 from uf_ros_lib.moveit_configs_builder import MoveItConfigsBuilder
-from uf_ros_lib.uf_robot_utils import load_yaml, generate_ros2_control_params_temp_file
+from uf_ros_lib.uf_robot_utils import load_yaml, generate_ros2_control_params_temp_file, normalize_namespace
 
 
 def launch_setup(context, *args, **kwargs):
@@ -66,7 +66,7 @@ def launch_setup(context, *args, **kwargs):
     # 2: xbox360 wireless
     # 3: spacemouse wireless
     joystick_type = LaunchConfiguration('joystick_type', default=1)
-    ros_namespace = LaunchConfiguration('ros_namespace', default='').perform(context)
+    ros_namespace = normalize_namespace(LaunchConfiguration('ros_namespace', default='').perform(context))
 
     moveit_config_package_name = 'xarm_moveit_config'
     controllers_name = 'controllers' if ros2_control_plugin.perform(context) == 'uf_robot_hardware/UFRobotSystemHardware' else 'fake_controllers'
@@ -133,8 +133,11 @@ def launch_setup(context, *args, **kwargs):
 
     servo_yaml = load_yaml('xarm_moveit_servo', "config/xarm_moveit_servo_config.yaml")
     servo_yaml['move_group_name'] = xarm_type
+    servo_yaml['planning_frame'] = '{}{}'.format(prefix.perform(context), servo_yaml['planning_frame'])
+    servo_yaml['ee_frame_name'] = '{}{}'.format(prefix.perform(context), servo_yaml['ee_frame_name'])
+    servo_yaml['robot_link_command_frame'] = '{}{}'.format(prefix.perform(context), servo_yaml['robot_link_command_frame'])
     xarm_traj_controller = '{}{}_traj_controller'.format(prefix.perform(context), xarm_type)
-    servo_yaml['command_out_topic'] = '/{}/joint_trajectory'.format(xarm_traj_controller)
+    servo_yaml['command_out_topic'] = '{}/joint_trajectory'.format(xarm_traj_controller)
     servo_params = {"moveit_servo": servo_yaml}
     controllers = []
     if add_gripper.perform(context) in ('True', 'true') and robot_type.perform(context) != 'lite':
@@ -205,7 +208,7 @@ def launch_setup(context, *args, **kwargs):
     # Launch as much as possible in components
     container = ComposableNodeContainer(
         name='xarm_moveit_servo_container',
-        namespace='/',
+        namespace=ros_namespace if ros_namespace else '/',
         package='rclcpp_components',
         executable='component_container',
         composable_node_descriptions=[
@@ -214,12 +217,20 @@ def launch_setup(context, *args, **kwargs):
                 plugin='robot_state_publisher::RobotStatePublisher',
                 name='robot_state_publisher',
                 parameters=[robot_description_parameters],
+                remappings=[
+                    ('/tf', 'tf'),
+                    ('/tf_static', 'tf_static'),
+                ],
             ),
             ComposableNode(
                 package='tf2_ros',
                 plugin='tf2_ros::StaticTransformBroadcasterNode',
                 name='static_tf2_broadcaster',
                 parameters=[{'child_frame_id': 'link_base', 'frame_id': 'world'}],
+                remappings=[
+                    ('/tf', 'tf'),
+                    ('/tf_static', 'tf_static'),
+                ],
             ),
             ComposableNode(
                 package='moveit_servo',
@@ -228,6 +239,10 @@ def launch_setup(context, *args, **kwargs):
                 parameters=[
                     servo_params,
                     robot_description_parameters,
+                ],
+                remappings=[
+                    ('/tf', 'tf'),
+                    ('/tf_static', 'tf_static'),
                 ],
                 extra_arguments=[{'use_intra_process_comms': True}],
             ),
