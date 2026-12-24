@@ -106,7 +106,7 @@
 
 
 ## 5. 模块说明
-__注意1： 如果当前局域网有多人使用ros2，为避免相互间发生干扰，请设置一下 ROS_DOMAIN_ID__  
+__注意1： 如果当前局域网有多人使用ros2，为避免相互间发生干扰，请设置一下 ROS_DOMAIN_ID__
   - [Foxy](https://docs.ros.org/en/ros2_documentation/foxy/Concepts/About-Domain-ID.html)
   - [Galactic](https://docs.ros.org/en/ros2_documentation/galactic/Concepts/About-Domain-ID.html)
   - [Humble](https://docs.ros.org/en/ros2_documentation/humble/Concepts/About-Domain-ID.html)
@@ -237,8 +237,9 @@ __注意4: 以下描述的<hw_ns>用实际的替换，xarm系列默认为xarm, �
         ros2 service call /ufactory/set_servo_angle xarm_msgs/srv/MoveJoint "{angles: [-0.58, 0, 0, 0, 0, 0], speed: 0.35, acc: 10, mvtime: 0}"
         ```
 
-    注: 请在使用真机测试之前仔细研究[Mode](https://github.com/xArm-Developer/xarm_ros#6-mode-change), State和可用运动指令的含义。注意**Lite 6与xArm系列提供的服务所在的命名空间不同**。 
-    **更详细的服务使用介绍**, 请参考`xarm_api`目录内的[ReadMe](./xarm_api/ReadMe.md)文档!   
+    注: 请在使用真机测试之前仔细研究[Mode](https://github.com/xArm-Developer/xarm_ros#6-mode-change), State和可用运动指令的含义。注意**Lite 6与xArm系列提供的服务所在的命名空间不同**。  
+
+    **更详细的服务使用介绍**, 请参考`xarm_api`目录内的[ReadMe](./xarm_api/ReadMe.md)文档!  
 
 - ### 5.5 xarm_controller
     此模块是ros2_control和机械臂通信的硬件接口模块
@@ -482,6 +483,11 @@ __注意4: 以下描述的<hw_ns>用实际的替换，xarm系列默认为xarm, �
     - __dof_2__
 - __velocity_control__, 默认为false。  
     是否使用速度控制。  
+- __robot_sn__, 默认为空。  
+    机械臂序列号（SN）。如果希望仿真中机械臂的连杆质量/惯性参数、关节力矩限位以及外观模型（如1300/1305系列，会自动覆盖`model1300`参数）与实际机械臂尽量一致，建议传入该参数（例如 `robot_sn:=XI130504L56A13`）。  
+    对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
+    - __robot_sn_1__
+    - __robot_sn_2__
 - __add_realsense_d435i__, 默认为false。  
     是否在末端加载realsense D435i摄像头模型。  
     对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
@@ -497,6 +503,11 @@ __注意4: 以下描述的<hw_ns>用实际的替换，xarm系列默认为xarm, �
     对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
     - __add_bio_gripper_1__
     - __add_bio_gripper_2__
+- __gripper_version__, 默认为G1。  
+    机械爪版本，支持 `G1` / `G2`，仅对 xArm Gripper（`add_gripper:=true`，Lite Gripper 不支持）或 BIO Gripper（`add_bio_gripper:=true`）有效（例如使用 xArm Gripper G2 或 BIO Gripper G2 时指定 `gripper_version:=G2`）。  
+    对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
+    - __gripper_version_1__
+    - __gripper_version_2__
 - __add_vacuum_gripper__, 默认为false。  
     是否添加UF吸泵xarm_vacuum_gripper，设置为true的前提必须要设置参数```add_gripper```为```false```
     对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
