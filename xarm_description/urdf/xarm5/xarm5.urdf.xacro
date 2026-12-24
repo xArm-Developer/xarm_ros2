@@ -69,7 +69,7 @@
         <mass value="2.788" />
         <inertia
           ixx="0.00873844" ixy="-1.724E-05" ixz="-1.698E-04"
-          iyy="0.008" iyz="-4.797E-06" izz="0.03241174" />
+          iyy="0.008" iyz="-4.797E-06" izz="0.003241174" />
       </inertial>
       <xacro:common_link_visual 
         mesh_filename="${visual_dir}/link_base"  
