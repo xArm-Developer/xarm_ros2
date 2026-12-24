@@ -603,6 +603,11 @@ __注意4: 以下描述的<hw_ns>用实际的替换，xarm系列默认为xarm, �
     - __dof_2__
 - __velocity_control__, 默认为false。  
     是否使用速度控制。  
+- __robot_sn__, 默认为空。  
+    机械臂序列号（SN）。如果希望仿真中机械臂的连杆质量/惯性参数、关节力矩限位以及外观模型（如1300/1305系列，会自动覆盖`model1300`参数）与实际机械臂尽量一致，建议传入该参数（例如 `robot_sn:=XI130504L56A13`）。  
+    对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
+    - __robot_sn_1__
+    - __robot_sn_2__
 - __add_realsense_d435i__, 默认为false。  
     是否在末端加载realsense D435i摄像头模型。  
     对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
@@ -612,7 +617,12 @@ __注意4: 以下描述的<hw_ns>用实际的替换，xarm系列默认为xarm, �
     是否添加UF机械爪xarm_gripper，优先级高于参数```add_vacuum_gripper```。
     对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
     - __add_gripper_1__
-    - __add_gripper_2__
+    - __add_gripper_2__  
+- __gripper_version__, 默认为G1。  
+    机械爪版本，支持 `G1` / `G2`，仅对 xArm Gripper（`add_gripper:=true`，Lite Gripper 不支持）或 BIO Gripper（`add_bio_gripper:=true`）有效（例如使用 xArm Gripper G2 或 BIO Gripper G2 时指定 `gripper_version:=G2`）。  
+    对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  
+    - __gripper_version_1__
+    - __gripper_version_2__
 - __add_bio_gripper__, 默认为false。  
     是否添加BIO机械爪bio_gripper，优先级高于参数```add_vacuum_gripper```, 设置为true的前提必须要设置参数```add_gripper```为```false```。
     对于双臂启动脚本(dual_开头的)，可以通过以下参数分别指定：  

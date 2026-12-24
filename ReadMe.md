@@ -620,7 +620,12 @@ __Reminder 4: The <hw_ns> described below is replaced with the actual one, the x
     - __dof_1__
     - __dof_2__
 - __velocity_control__, default: false. 
-    Whether to control with velocity interface. (Otherwise, use position interface)
+    Whether to control with velocity interface. (Otherwise, use position interface)  
+- __robot_sn__, default: "".  
+    Serial number (SN) of the robot arm. If you want the link mass/inertial parameters, joint effort limits, and visual/collision meshes (e.g., 1300/1305 series, automatically overriding `model1300`) in simulation to match the real hardware as closely as possible, it is recommended to specify this argument (e.g., `robot_sn:=XI130504L56A13`).  
+    For dual arm launch files(with ```dual_``` prefix), it can be specified through:
+    - __robot_sn_1__
+    - __robot_sn_2__
 - __add_realsense_d435i__, default: false.  
     Whether to load the realsense D435i camera model at the end.
     For dual arm launch files(with ```dual_``` prefix), it can be specified through:
@@ -635,7 +640,12 @@ __Reminder 4: The <hw_ns> described below is replaced with the actual one, the x
     Whether to include BIO gripper in the model，it has higher priority than the argument ```add_vacuum_gripper```, ```add_gripper``` must be false in order to set vacuum gripper to be true.
     For dual arm launch files(with ```dual_``` prefix), it can be specified through:
     - __add_bio_gripper_1__
-    - __add_bio_gripper_2__
+    - __add_bio_gripper_2__  
+- __gripper_version__, default: G1.  
+    Gripper version, valid options are `G1` / `G2`, effective for xArm Gripper (`add_gripper:=true`, Lite Gripper is not supported) or BIO Gripper (`add_bio_gripper:=true`) (e.g., set `gripper_version:=G2` when using xArm Gripper G2 or BIO Gripper G2).  
+    For dual arm launch files(with ```dual_``` prefix), it can be specified through:
+    - __gripper_version_1__
+    - __gripper_version_2__
 - __add_vacuum_gripper__, default: false. 
     Whether to include UFACTRORY vacuum gripper in the model，```add_gripper``` must be false in order to set vacuum gripper to be true.
     For dual arm launch files(with ```dual_``` prefix), it can be specified through:
